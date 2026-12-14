@@ -1,0 +1,21 @@
+name: 기능 제안 (Feature request)
+description: 새 기능이나 개선 아이디어
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: 프로젝트
+      options: [phonelink-mcp, codex-phone-control, 저장소 전체]
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: 어떤 상황에서 필요한가요?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 제안하는 동작
