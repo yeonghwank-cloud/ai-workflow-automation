@@ -1,0 +1,66 @@
+{
+  "_설명": "작업위키 수집·정리 설정 예시. 이 파일을 config.json으로 복사해 고친다. workwiki.py가 읽는다. 영역을 바꾸면 AGENTS.md의 영역 표도 같이 고친다.",
+  "backfill_days": 30,
+  "timezone_offset_hours": 9,
+
+  "areas": [
+    {"name": "회사업무", "desc": "회사·기관 업무: 거래처, 문서·보고서, 전자결재, 행사"},
+    {"name": "AI·개발도구", "desc": "Codex, Claude Code, Antigravity, Gemini, Hermes, MCP·스킬 제작·설치·문제해결, 코딩"},
+    {"name": "개인·생활", "desc": "주거, 쇼핑, 금융·보험·행정서류, 기기 구매, 일상 조사"},
+    {"name": "건강", "desc": "검진·진료·보험청구 등 건강 관련"},
+    {"name": "콘텐츠·미디어", "desc": "영상 편집, 이미지·디자인 제작, 프레젠테이션 디자인"},
+    {"name": "민감", "desc": "원문을 수집하지 않을 민감한 일. 링크 허브만 유지"}
+  ],
+
+  "sensitive": [
+    {
+      "name": "민감사건",
+      "area": "민감",
+      "link": "obsidian://open?vault=<별도 볼트 이름>",
+      "cwd_contains": ["<민감 작업 폴더 이름>"],
+      "strong_keywords": ["<사건명>", "<관련 인물 이름>"],
+      "weak_keywords": ["<약한 단서 단어>"],
+      "weak_min_hits": 2,
+      "job_name_keywords": ["<정기작업 이름 일부>"],
+      "assistant_strong_min_hits": 5
+    }
+  ],
+
+  "session_overrides": {
+    "_설명": "include: 민감 키워드가 규칙 설명으로만 등장해 오판되는 세션 id (원문 수집). exclude: 수집하지 않을 세션 id",
+    "include": [],
+    "exclude": []
+  },
+
+  "exclude": {
+    "cwd_contains": ["\\.orca\\bots\\", "/.orca/bots/"],
+    "gemini_project_contains": ["gemini-check"],
+    "first_prompt_prefix": ["[WORKWIKI-COMPILE]", "Name this chat from the user", "Generate a short git branch name"]
+  },
+
+  "agents": {
+    "claude":      {"enabled": true, "schedule": "always"},
+    "codex":       {"enabled": true, "schedule": "always"},
+    "antigravity": {"enabled": true, "schedule": "always"},
+    "gemini":      {"enabled": true, "schedule": "always"},
+    "hermes":      {"enabled": true, "schedule": "nightly", "data_dirs": ["%LOCALAPPDATA%\\hermes-docker\\data", "%LOCALAPPDATA%\\hermes"]}
+  },
+
+  "limits": {
+    "max_turns": 20,
+    "head_turns": 5,
+    "user_chars": 700,
+    "assistant_chars": 900,
+    "max_files_listed": 25
+  },
+
+  "compile": {
+    "claude_exe": "%USERPROFILE%\\.local\\bin\\claude.exe",
+    "claude_config_dir": "",
+    "model": "sonnet",
+    "batch_size": 8,
+    "batch_max_chars": 90000,
+    "max_batches_per_run": 12,
+    "timeout_minutes": 30
+  }
+}
