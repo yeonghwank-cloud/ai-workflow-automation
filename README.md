@@ -38,7 +38,8 @@ GitHub Actions가 `windows-latest`에서 Python 3.11~3.14로 두 프로젝트의
 ## 기여·보안
 
 - 버그 제보와 기능 제안은 [Issues](https://github.com/yeonghwank-cloud/ai-workflow-automation/issues)에 남겨 주세요. 기여 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)를 보세요.
-- 보안 문제는 공개 이슈 대신 [SECURITY.md](SECURITY.md)의 방법으로 알려 주세요.
+- 보안 문제는 공개 이슈 대신 [SECURITY.md](SECURITY.md)의 비공개 제보로 알려 주세요. 저장소 보호 장치(브랜치·태그 보호, CodeQL, 비밀값 스캔)도 거기에 정리해 두었습니다.
+- 참여 규칙: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - 변경 기록: [CHANGELOG.md](CHANGELOG.md)
 
 ## 상표 안내

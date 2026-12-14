@@ -2,6 +2,13 @@
 
 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따릅니다.
 
+## [Unreleased]
+
+### 보안
+- `main` 브랜치 보호 규칙(PR 필수, CI 4개 통과 필수, 강제 푸시·삭제 차단)과 태그 보호 규칙, 변경 불가 릴리스 적용.
+- CI 워크플로: 액션을 커밋 SHA로 고정, `persist-credentials: false`, 실행 시간 제한, 동시 실행 정리.
+- CodeQL 기본 스캔, Dependabot 보안 알림·업데이트, 비공개 취약점 제보 활성화.
+- `CODEOWNERS`, `CODE_OF_CONDUCT.md` 추가, `SECURITY.md`에 보호 장치 설명 추가.
 ## [1.0.0] - 2026-12-14
 
 저장소 첫 공개 릴리스.
