@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+*.log
+*.sqlite
+*.db
+.env*
+# codex-phone-control: third-party binaries and generated manifest are never committed
+codex-phone-control/payload/*.zip
+codex-phone-control/payload/*.whl
+codex-phone-control/SHA256SUMS.json
+# private device material
+adbkey
+adbkey.pub
+auth.json

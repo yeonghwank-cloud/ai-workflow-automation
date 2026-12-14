@@ -1,0 +1,29 @@
+name: 버그 제보 (Bug report)
+description: 동작이 기대와 다를 때
+labels: [bug]
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: 프로젝트
+      options: [phonelink-mcp, codex-phone-control]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 순서
+      description: 문자 본문, 전화번호, 사진 같은 개인 정보는 지워 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대 결과와 실제 결과
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 환경
+      placeholder: Windows 11 24H2, Python 3.12, Phone Link 1.25072
