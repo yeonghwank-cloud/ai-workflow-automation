@@ -15,6 +15,7 @@
 
 ### 변경
 - 공개용으로 개인 경로와 기기 이름을 문서에서 제거.
+- `codex-phone-control` 테스트: 임시 폴더가 8.3 짧은 경로(예: GitHub Actions의 `RUNNER~1`)여도 통과하도록 경로를 정규화.
 - `codex-phone-control` 테스트: PowerShell 7에서 실행해도 Windows PowerShell 5.1 내장 명령을 찾도록 `PSModulePath`를 정리.
 
 ### 참고

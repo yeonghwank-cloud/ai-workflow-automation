@@ -106,7 +106,8 @@ class ControllerTests(unittest.TestCase):
         builder = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(builder)
         with tempfile.TemporaryDirectory() as temporary:
-            root = pathlib.Path(temporary)
+            # public_files() returns resolved paths; TEMP can be an 8.3 short path (e.g. RUNNER~1).
+            root = pathlib.Path(temporary).resolve()
             (root / 'phone_control.py').write_text('print(1)', encoding='utf-8')
             (root / 'private-proof').mkdir()
             (root / 'private-proof' / 'phone.png').write_bytes(b'private')
